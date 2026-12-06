@@ -129,6 +129,7 @@ $RECYCLE.BIN/
 *.safetensors
 !ml/models/mri_vit/model.safetensors
 *.pt
+!ml/models/*.pt
 *.tar
 *.tar.gz
 *.rar
