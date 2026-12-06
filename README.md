@@ -373,8 +373,8 @@ The entire AI-CDSS platform can be brought up on any system (Windows, macOS, or 
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Animesh0709/AI-CDSS-platform.git
-cd AI-CDSS-platform
+git clone https://github.com/Advayaverma/Multimodal-AI-Clinical-Decision-Support-System-for-Doctors.git
+cd Multimodal-AI-Clinical-Decision-Support-System-for-Doctors
 
 # 2. Build and launch all services with a single command
 docker compose up --build
@@ -443,13 +443,19 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-### Option C: Single-Service / Cloud PaaS Deployment
+### Option C: Single-Service & Cloud Deployment (Docker / PaaS / HF Spaces + Vercel)
 
-The root `Dockerfile` is pre-configured for single-container deployment platforms (Render, Fly.io, Railway, Hugging Face Spaces):
-```bash
-docker build -t ai-cdss-backend .
-docker run -p 8000:8000 ai-cdss-backend
-```
+This repository includes pre-configured manifests for deploying the backend and frontend to cloud platforms:
+
+- **Backend Container (Render, Fly.io, Railway):** Built from the root [`Dockerfile`](Dockerfile) (`python:3.11-slim` with Tesseract OCR, Poppler, ML weights, and the FAISS RAG index):
+  ```bash
+  docker build -t ai-cdss-backend .
+  docker run -p 8000:8000 ai-cdss-backend
+  ```
+- **Hugging Face Spaces (Gradio + FastAPI):** Uses the root [`app.py`](app.py), [`requirements.txt`](requirements.txt), and [`packages.txt`](packages.txt) to serve the FastAPI backend alongside a Gradio telemetry UI on port `7860`.
+- **Frontend (Vercel):** Uses [`vercel.json`](vercel.json) (and [`frontend/vercel.json`](frontend/vercel.json)) for Vite SPA routing, connecting to the backend via `VITE_API_BASE_URL`.
+
+For full step-by-step cloud setup instructions (including Neon PostgreSQL), see [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ---
 
@@ -537,24 +543,3 @@ For clinical evaluation and testing, the platform initializes with a pre-configu
 | **Hospital System** | City Central Hospital |
 
 ---
-
-## 📜 Citation & Academic Attribution
-
-If you use this software, benchmarks, or methodology in your clinical research, please cite our Capstone Project:
-
-```bibtex
-@misc{tiwari2026aicdss,
-  title={Explainable Multimodal Clinical Decision Support System (AI-CDSS)},
-  author={Tiwari, Animesh and Verma, Advaya and Srivastava, Anubhav and Singh, Asmit},
-  howpublished={Capstone Project Report, School of Computer Science and Engineering, VIT-AP University},
-  year={2026},
-  month={November},
-  note={Under the guidance of Dr. Gosala Bethany}
-}
-```
-
----
-
-<p align="center">
-  <b>School of Computer Science and Engineering &bull; VIT-AP University &bull; Amaravati, India</b>
-</p>
